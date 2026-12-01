@@ -58,7 +58,7 @@ jobs:
           toolchain: 1.96.1
           components: rustfmt,clippy
           targets: ${{ matrix.target }}
-      - uses: taiki-e/install-action@83ac0ad63c0167e6f06796fab0fce28db1bf3db0 # v2.87.22
+      - uses: taiki-e/install-action@073e1fd0bc889c9aee68dbaaa927cde1b5653a83 # v2.90.11
         if: runner.os == 'macOS'
         with:
           tool: just,cargo-nextest
@@ -132,7 +132,7 @@ jobs:
           $archive = Join-Path $env:RUNNER_TEMP 'lawn-windows-x86_64.zip'
           powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\windows_install_conpty_package_test.ps1 -ArchivePath $archive
           if ($LASTEXITCODE -ne 0) { throw "Windows installer smoke failed: $LASTEXITCODE" }
-      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: lawn-${{ matrix.platform }}
           path: artifacts/
@@ -147,7 +147,7 @@ jobs:
       - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6
         with:
           persist-credentials: false
-      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
         with:
           name: lawn-windows-x86_64
           path: inputs
@@ -167,7 +167,7 @@ jobs:
       - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6
         with:
           persist-credentials: false
-      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
         with:
           pattern: lawn-*
           path: inputs
@@ -183,7 +183,7 @@ jobs:
           fi
           python3 scripts/lawn_release.py --inputs inputs --output artifacts --tag "$release_tag"
           (cd artifacts && sha256sum -c SHA256SUMS)
-      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: lawn-release
           path: artifacts/
@@ -216,7 +216,7 @@ jobs:
           set -euo pipefail
           test "$(git rev-parse "refs/tags/$GITHUB_REF_NAME^{commit}")" = "$GITHUB_SHA"
           git merge-base --is-ancestor "$GITHUB_SHA" origin/main
-      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
         with:
           name: lawn-release
           path: artifacts
